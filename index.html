@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bubble Sort Example</title>
+</head>
+<body>
+
+    <h2>Bubble Sort Example</h2>
+    <p>Enter numbers separated by commas:</p>
+
+    <input type="text" id="arrayInput" placeholder="20,50,40,10,30">
+    <button onclick="sortArray()">Submit</button>
+
+    <p id="original"></p>
+    <p id="before"></p>
+    <p id="sorted"></p>
+    <p id="after"></p>
+
+    <script>
+
+        function sortArray() {
+
+            let input = document.getElementById("arrayInput").value;
+            let numbers = input.split(",").map(Number);
+
+            // original
+            document.getElementById("original").innerHTML =
+                "Original Array: " + numbers;
+
+
+            // index and value before
+            let beforeText = "Before Sorting:<br>";
+
+            for (let i = 0; i < numbers.length; i++) {
+                beforeText += "Index " + i + " = " + numbers[i] + "<br>";
+            }
+
+            document.getElementById("before").innerHTML = beforeText;
+
+
+            // Bubble Sort
+            for (let i = 0; i < numbers.length - 1; i++) {
+                for (let j = 0; j < numbers.length - 1 - i; j++) {
+
+                    if (numbers[j] > numbers[j + 1]) {
+
+                        // Swap the values
+                        let temp = numbers[j];
+                        numbers[j] = numbers[j + 1];
+                        numbers[j + 1] = temp;
+                    }
+                }
+            }
+
+
+            // index and value after
+            document.getElementById("sorted").innerHTML =
+                "Sorted Array: " + numbers;
+
+            let afterText = "After Sorting:<br>";
+
+            for (let i = 0; i < numbers.length; i++) {
+                afterText += "Index " + i + " = " + numbers[i] + "<br>";
+            }
+
+            document.getElementById("after").innerHTML = afterText;
+
+        }
+    </script>
+
+</body>
+</html>
